@@ -1,3 +1,0 @@
-{
-  imports = [ ./joker.nix ];
-}

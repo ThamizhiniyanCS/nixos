@@ -19,16 +19,18 @@
     };
 
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
 
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    dotfiles = {
-      url = "git+https://github.com/ThamizhiniyanCS/dotfiles.git";
-      flake = false;
+    cursor-clip.url = "github:Sirulex/cursor-clip";
+
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -71,13 +73,6 @@
             ./hosts/nixvm
             agenix.nixosModules.default
           ];
-        };
-      };
-      homeConfigurations = {
-        "joker@nixvm" = home-manager.lib.homeManagerConfiguration {
-          pkgs = nixpkgs.legacyPackages."x86_64-linux";
-          extraSpecialArgs = { inherit inputs outputs; };
-          modules = [ ./home/joker/nixvm.nix ];
         };
       };
     };

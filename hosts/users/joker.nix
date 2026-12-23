@@ -25,8 +25,5 @@
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFLXuLWSOdmel6MJaERCcvbg8EbNYUjRJBhyLmZB4kh2 my-nix ssh"
     ];
-    packages = [ inputs.home-manager.packages.${pkgs.system}.default ];
   };
-
-  home-manager.users.joker = import ../../../home/joker/${config.networking.hostName}.nix;
 }

@@ -9,18 +9,8 @@
 }:
 {
   imports = [
-    ./users
-    ./extraServices
-    inputs.home-manager.nixosModules.home-manager
+    ./configuration.nix
   ];
-
-  home-manager = {
-    useUserPackages = true;
-    backupFileExtension = "backup";
-    extraSpecialArgs = {
-      inherit inputs outputs;
-    };
-  };
 
   nixpkgs = {
     # You can add overlays here
@@ -57,6 +47,7 @@
         trusted-users = [
           "root"
           "joker"
+          "thamizh"
         ]; # Set users that are allowed to use the flake command
       };
       gc = {

@@ -41,9 +41,7 @@
     ./qemu-vm.nix
     ../common
     ./configuration.nix
-    ./secrets.nix
-    ./services
+    ../users/joker.nix
   ];
 
-  extraServices.podman.enable = true;
 }
