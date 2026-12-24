@@ -9,6 +9,7 @@
   };
 
   environment.systemPackages = with pkgs; [
+    kitty
     hyprshutdown
     hyprlauncher
     hyprpwcenter

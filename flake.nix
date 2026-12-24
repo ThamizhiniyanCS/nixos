@@ -65,6 +65,12 @@
                 virtualisation = {
                   memorySize = 8192;
                   cores = 4;
+                  diskSize = 20480;
+                  qemu.options = [
+                    "-vga none"
+                    "-device virtio-vga-gl"
+                    "-display gtk,gl=on"
+                  ];
                 };
               };
             }
