@@ -1,5 +1,3 @@
-# Common configuration for all hosts
-
 {
   lib,
   pkgs,
@@ -8,10 +6,6 @@
   ...
 }:
 {
-  imports = [
-    ./configuration.nix
-  ];
-
   nixpkgs = {
     # You can add overlays here
     overlays = [
@@ -50,10 +44,6 @@
           "thamizh"
         ]; # Set users that are allowed to use the flake command
       };
-      gc = {
-        automatic = true;
-        options = "--delete-older-than 30d";
-      };
       optimise.automatic = true;
       registry = (lib.mapAttrs (_: flake: { inherit flake; })) (
         (lib.filterAttrs (_: lib.isType "flake")) inputs
@@ -64,6 +54,28 @@
       ++ lib.mapAttrsToList (flakeName: _: "${flakeName}=flake:${flakeName}") flakeInputs;
     };
 
-  # Setting fish as default shell globally for all users
-  users.defaultUserShell = pkgs.fish;
+  # Set your time zone.
+  time.timeZone = "Asia/Kolkata";
+
+  services.xserver.xkb = {
+    layout = "us";
+    variant = "";
+  };
+
+  programs = {
+    nh = {
+      enable = true;
+      clean = {
+        enable = true;
+        extraArgs = "--keep 10 --keep-since 7d";
+      };
+    };
+
+    # run prebuilt non-Nix binaries
+    nix-ld = {
+      enable = true;
+    };
+  };
+
+  system.stateVersion = "26.11";
 }

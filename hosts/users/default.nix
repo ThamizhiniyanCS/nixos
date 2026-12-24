@@ -1,3 +1,0 @@
-{
-  imports = [ ./thamizh.nix ];
-}
