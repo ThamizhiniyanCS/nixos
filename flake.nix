@@ -44,13 +44,14 @@
       packages = forAllSystems (system: import ./pkgs nixpkgs.legacyPackages.${system});
       overlays = import ./overlays { inherit inputs; };
       nixosConfigurations = {
-        nixos = nixpkgs.lib.nixosSystem {
+        rog-strix = nixpkgs.lib.nixosSystem {
           specialArgs = {
             inherit inputs outputs;
-            username = "thamizh";
+            username = "s1l3ntkl1ll3r";
+            hostname = "rog-strix";
           };
           modules = [
-            ./hosts/nixos
+            ./hosts/rog-strix
           ];
         };
 
@@ -58,6 +59,7 @@
           specialArgs = {
             inherit inputs outputs;
             username = "joker";
+            hostname = "nixvm";
           };
           modules = [
             {

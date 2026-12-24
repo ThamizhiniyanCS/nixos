@@ -1,8 +1,8 @@
-{
+{ username, hostname, ... }: {
   imports = [
     ./hardware-configuration.nix
     ./qemu-vm.nix
-    ../../users/joker.nix
+    ../../users/${username}.nix
     ../../modules/apps
     ../../modules/core
     ../../modules/desktop
@@ -19,7 +19,7 @@
     enableContainers = true;
   };
 
-  networking.hostName = "nixvm"; # Define your hostname.
+  networking.hostName = hostname;
 
   services.openssh = {
     enable = true;

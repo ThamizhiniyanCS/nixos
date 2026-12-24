@@ -1,11 +1,10 @@
 {
-  config,
   pkgs,
   inputs,
   ...
 }:
 {
-  users.users.joker = {
+  users.users.s1l3ntkl1ll3r = {
     # $ mkpasswd <password>
     initialPassword = "test";
     isNormalUser = true;
@@ -22,6 +21,5 @@
       "kvm"
       "qemu-libvirtd"
     ];
-    packages = [ inputs.home-manager.packages.${pkgs.system}.default ];
   };
 }
